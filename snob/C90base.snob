@@ -1,0 +1,40 @@
+ Names are made of underscores, letters and digits and 
+ start with non-digit, starting on a word boundary.
+name=\b[_A-Za-z][_0-9A-Za-z]*
+
+ Language keywords (start and end on the word boundary)
+keyword=\b(auto|break|c(ase|har|on(st|tinue))|d(efault|o|ouble))\b
+keyword=\b(f(loat|or)|goto|i(f|nt)|long|re(gister|turn))\b
+keyword=\b(s(hort|i(gned|zeof)|t(atic|ruct)|witch))\b
+keyword=\b(typedef|un(ion|signed)|vo(id|latile)|while)\b
+keyword=\b(define(|d)|if(|n)def|elif|include|endif)\b
+keyword=\b(e(lse|num|xtern)|include|undef|pragma)\b
+ Suffixes that would otherwise be treated as names (think 42.F)
+ignore=\b[0-9]+\.[FfLl]
+ Prefixes that would otherwise be treated as names (think L"abcd")
+ignore=\bL(?=("|'))
+
+ Multi-line comment
+comment=(?s)(/\*.*?\*/)
+
+ Ignore <>-includes
+ignore=(?m)^[ \t]*\#[ \t]*include[ \t]*<.*?>
+
+ String goes from one unescaped quote to the next
+string="(?:\\(?:\r?\n|[^\r\n])|[^"\\\r\n])*"
+
+ Commented out faster version - good for ending on the same line
+  string="[^"\\\r\n]*(?:\\[^\r\n][^"\\\r\n]*)*"
+
+
+ A character is a string for our purposes (with single quotes)
+string='(?:\\(?:\r?\n|[^\r\n])|[^'\\\r\n])*'
+
+ Commented out faster version - good for ending on the same line
+  string='[^'\\\r\n]*(?:\\[^\r\n][^'\\\r\n]*)*'
+
+
+ C standard names actually used in the project
+reserved=\b(printf|main|NULL|fgets|stdin|size_t|strlen|fflush)\b
+keyword=\b__cplusplus\b
+ 

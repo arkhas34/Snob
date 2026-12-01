@@ -1,0 +1,18 @@
+	Normally used names by header
+
+	locale.h (2) - not needed if paranoia
+reserved=\b(LC_(ALL|COLLATE|CTYPE|MONETARY|NUMERIC|TIME))\b
+
+	stdlib.h (2) - not needed if paranoia
+reserved=\b(strto(d|u?l))\b
+
+	string.h  - not needed if paranoia
+reserved=\b((strn?|mem)c(hr|mp|py)|mem(move|set)|str(coll|c?spn|error|len|pbrk|r?chr|str|tok|xfrm))\b
+
+    wchar.h (2) - not needed if paranoia
+reserved=\b(wcsc(at|hr|mp|py|oll|c?spn|nc(at|mp|py)))\b
+reserved=\b(wcs(ftime|len|pbrk|r(chr|to(d|k|u?l|mbs))|str|xfrm))\b
+
+	wctype.h  - not needed if paranoia
+reserved=\b(isw(al(num|pha)|c(ntrl|type)|graph|(low|upp)er|p(rin|unc)t|space|x?digit))\b
+reserved=\b(tow(ctrans|(low|upp)er))\b

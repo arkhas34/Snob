@@ -1,0 +1,4 @@
+   Paranoia: reserved for the future and anything claimed by the standard
+reserved=\b(E[0-9A-Z]|(LC_|SIG)[A-Z]|(is|mem|str|to|wcs)[a-z]|_)[_0-9A-Za-z]*
+reserved=\b(a(cos|sin|tan2?)|ceil|exp|f(abs|loor|mod|rexp)|(l(dexp|og(|10))|modf|sqrt|pow|(cos|(si|ta)n)h?)(f|l))\b
+use=Ciso646.snob

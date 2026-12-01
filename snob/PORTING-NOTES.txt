@@ -1,0 +1,70 @@
+SNOB 1.1 — Windows/Linux platform split (based on Snob-4.zip)
+================================================================
+
+Files to add/replace in the existing Snob source directory:
+    filespec.c            shared path/file-spec/config-path helpers
+    platform_win.c        Windows-specific filesystem and executable lookup
+    platform_linux.c      Linux-specific filesystem and executable lookup
+    snob.dsp              VC6 project source-file list changed (not built here)
+    Makefile              native Linux build using bundled PCRE 4.5
+    tests/linux_smoke.py  native Linux integration tests
+    snobpriv.h           adds an internal file-symlink-following search flag
+    snobapif.c           enables that flag for wildcard APIfiles searches
+
+Files to REMOVE from the build (superseded, not needed):
+    platform.c
+    windings.c
+
+No new platform.h was required. snob.h is unchanged.
+No changes were made to snob_dirobf(), learnBefore(), or the obfuscator.
+
+Linux build from the Snob directory, with PCRE in Snob/pcre:
+    make
+    make test
+    make clean
+
+The original VC6 workspace expects PCRE as a sibling directory (../pcre),
+not the nested pcre directory included in the uploaded ZIP. The new snob.dsp
+preserves that pre-existing workspace convention and replaces only the source
+file entries. Its Windows build has NOT been validated here; test in VC6.
+
+Implementation differences (intentional):
+  - Linux filenames, extensions, and paths are case-sensitive.
+  - POSIX fnmatch() interprets wildcard patterns; certain syntax beyond * and ?
+    may differ from Windows _findfirst().
+  - Project-tree enumeration skips discovered symbolic links (files and
+    directories), preventing accidental duplicate traversal and cycles.
+  - Wildcard discovery for APIfiles follows symlinks to regular files, but
+    not to directories. Dangling and circular file links are skipped.
+  - Explicitly supplied paths whose directory components are symlinks work:
+    opendir() follows the explicitly named directory when searching for files.
+  - Windows file-search behavior is unchanged; the new internal flag is
+    ignored by platform_win.c.
+  - Directory enumeration order is unspecified and may differ from Windows.
+    Generated-name assignments may consequently differ across platforms.
+  - Linux executable-path discovery uses /proc/self/exe (Linux-specific),
+    not argv[0] or a generic POSIX API.
+
+Pre-existing issues not changed by this port:
+  - GCC reports incompatible function pointer signatures/const qualifiers in
+    existing callbacks. Newer GCC versions treat this diagnostic as an error;
+    Makefile uses -Wno-error=incompatible-pointer-types to build the code
+    without modifying those interfaces. Warnings are deliberately retained.
+  - The generated-map namespace collision limitation is unchanged.
+  - Existing language-configuration contents are unchanged. This port does
+    NOT silently incorporate the separately proposed C90/C++ regex fixes.
+
+Validation:
+  - Native Linux GCC build against the supplied PCRE 4.5 sources.
+  - 11 integration groups with make test, including recursive traversal,
+    inherited and included configs, wildcard API preservation, embedded name
+    substitution, EOF and error cases, symlink policy, executable-relative
+    defaults, relative paths, extension case handling, a 500-name map
+    round-trip (1,000 occurrences), and a regression test that fails on the
+    previous symlink policy but passes with wildcard API file links enabled.
+  - Linux AddressSanitizer/UndefinedBehaviorSanitizer test build (with leak
+    detection disabled because Snob intentionally does not tear down its
+    process-wide structures at termination).
+
+All work is based on the uploaded Snob-4.zip, which is the latest available
+source package in this conversation, not an unuploaded check-in.

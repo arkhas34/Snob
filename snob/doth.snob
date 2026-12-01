@@ -1,0 +1,3 @@
+ Same configuration as in dotc.snob
+include=dotc.snob
+

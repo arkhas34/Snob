@@ -1,0 +1,2 @@
+   iso646.h
+ignore=\b(bit(and|or)|(and|not|x?or)(|_eq)|compl)\b

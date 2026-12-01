@@ -1,0 +1,51 @@
+ Predefined names
+reserved=\b(__(DATE|FILE|LINE|STDC(|_VERSION)|TIME)__)\b
+
+	assert.h errno.h
+reserved=\b(E(DOM|ILSEQ|RANGE)|errno|NDEBUG|assert)\b
+
+	ctype.h
+reserved=\b(is(al(num|pha)|cntrl|x?digit|graph|(low|upp)er|p(rin|unc)t|space)|to(low|upp)er)\b
+
+	float.h
+reserved=\b(((L?DBL|FLT)_(DIG|EPSILON|M(ANT_DIG|(AX|IN))(|(|_10)_EXP)))|FLT_R(ADIX|OUNDS))\b
+
+	limits.h
+reserved=\b(((S|U)?CHAR|U?(INT|SHRT|LONG))_M(AX|IN)|CHAR_BIT|MB_LEN_MAX)\b
+
+	math.h
+reserved=\b(HUGE_VAL|a(cos|sin|tan2?)|(cos|sin|tan)h?)\b
+reserved=\b(ceil|exp|f(abs|loor|mod|rexp)|l(dexp|og(|10))|modf|pow|sqrt)\b
+
+	locale.h (1)
+reserved=\b((currency|int_curr)_symbol|(|int_)frac_digits|l(|ocale)conv)\b
+reserved=\b((|mon_)(decimal_point|grouping|thousands_sep)|setlocale)\b
+reserved=\b((n|p)_(cs_precedes|s(ep_by_space|ign_posn))|(nega|posi)tive_sign)\b
+
+	setjmp.h stddef.h stdarg.h
+reserved=\b(jmp_buf|(long|set)jmp|offsetof|(ptrdiff|wchar)_t|va_(arg|end|(lis|star)t))\b
+
+	signal.h
+reserved=\b(SIG(_(DFL|ERR|IGN)|ABRT|FPE|I(LL|NT)|SEGV|TERM)|sig(_atomic_t|nal)|raise)\b
+
+	stdio.h
+reserved=\b(SEEK_(CUR|END|SET)|(FILE)?NAME_MAX|FOPEN_MAX|L_tmpnamBUFSIZ|EOF|NULL|_IO(F|L|N)BF)\b
+reserved=\b(clearerr|(f|p)error|(ge|pu)tchar|re(move|name|wind)|setv?buf)\b
+reserved=\b(f(close|eof|flush|getpos|open|pos_t|tell|write|re(ad|open)|s(eek|etpos)))\b
+reserved=\b((f|s)?scanf|std(err|in|out)|TMP_MAX|tmp(file|nam)|ungetc|f?(ge|pu)t(c|s)|v?(f|s)?printf)\b
+
+	stdlib.h (1)
+reserved=\b(EXIT_(FAILURE|SUCCESS)|MB_CUR_MAX|RAND_MAX)\b
+reserved=\b(a(b(ort|s)|t(exit|o(f|i|l)))|(c|m|re)alloc|l?div(|_t))\b
+reserved=\b(bsearch|exit|free|system|size_t|wctomb|getenv|labs|mb(len|stowcs|towc)|qsort|s?rand)\b
+
+	time.h
+reserved=\b(CLOCKS_PER_SEC|clock|(clock|time)_t)\b
+reserved=\b((|gm|mk|local|strf|diff|as(|c))time)\b
+reserved=\b(tm(|_(hour|isdst|(m|w|y)day|m(i|o)n|sec|year)))\b
+
+    wchar.h (1)
+reserved=\b(W(EOF|CHAR_M(AX|IN))|(b|mbr)towc|f(ge|pu)tw(c|s)|fwide|ungetwc|wint_t)\b
+reserved=\b(v?[fs]?wprintf|[fs]?wscanf|(ge|pu)twc(|har)|mb(rlen|s(init|rtowcs|tate_t)))\b
+reserved=\b(wc(rtomb|t(ob|(rans|ype)(|_t)))|wmem(c(hr|mp|py)|move|set))\b
+

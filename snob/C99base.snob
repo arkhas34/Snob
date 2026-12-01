@@ -1,0 +1,9 @@
+ All C90 stuff is included
+use=C90base.snob
+
+ Single-line comment with continuation lines
+comment=(?ms)//.*?(?<!\\)$
+
+ C99 additional keywords
+keyword=\b(_Bool|_Complex|_Imaginary|inline|restrict)\b
+

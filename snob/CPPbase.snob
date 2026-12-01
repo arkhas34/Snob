@@ -1,0 +1,11 @@
+    C90 configuration
+use=C90base.snob
+use=Ciso646.snob
+
+    C++ new keywords
+keyword=\b(asm|bool|delete|inline|mutable|operator|c(atch|lass)|exp(licit|ort))\b
+keyword=\b(((cons|reinterpre)t|(dynam|stat)ic)_cast|f(alse|riend)|n(ew|amespace))\b
+keyword=\b(p(r(ivate|otected)|ublic)|t(emplate|h(is|row)|r(ue|y)|ype(id|name))|using|virtual)\b
+
+    C++ single-line comment with continuation lines
+comment=(?ms)//.*?(?<!\\)$
